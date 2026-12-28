@@ -1,20 +1,13 @@
 import 'package:leancode_app_rating/src/widgets/common/text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
-class AppButton extends StatelessWidget {
-  const AppButton({
-    super.key,
-    required this.label,
-    required this.onPressed,
-    required this.backgroundColor,
-    required this.textColor,
-  });
-
-  final String label;
-  final VoidCallback? onPressed;
-  final Color backgroundColor;
-  final Color textColor;
-
+class const AppButton({
+  super.key,
+  required final String label,
+  required final VoidCallback? onPressed,
+  required final Color backgroundColor,
+  required final Color textColor,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const borderRadius = BorderRadius.all(Radius.circular(8));

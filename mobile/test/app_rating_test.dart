@@ -6,7 +6,7 @@ import 'package:leancode_contracts/leancode_contracts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockCqrs extends Mock implements Cqrs {}
+class MockCqrs() extends Mock implements Cqrs;
 
 void main() {
   late MockCqrs cqrs;

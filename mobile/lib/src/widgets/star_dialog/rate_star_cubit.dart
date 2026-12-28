@@ -5,19 +5,14 @@ import 'package:leancode_app_rating/src/data/contracts/contracts.dart';
 import 'package:leancode_app_rating/src/utils/platform_info.dart';
 import 'package:leancode_contracts/leancode_contracts.dart';
 
-class RatingCubit extends Cubit<RatingState>
-    with BlocPresentationMixin<RatingState, RatingCubitEvent> {
-  RatingCubit({
-    required this.cqrs,
-    required this.inAppReview,
-    required this.appStoreId,
-    required this.appVersion,
-  }) : super(const RatingState());
-
-  final Cqrs cqrs;
-  final InAppReview inAppReview;
-  final String appStoreId;
-  final String appVersion;
+class RatingCubit({
+  required final Cqrs cqrs,
+  required final InAppReview inAppReview,
+  required final String appStoreId,
+  required final String appVersion,
+}) extends Cubit<RatingState>
+    with BlocPresentationMixin<RatingState, RatingPresentationEvent> {
+  this : super(const RatingState());
 
   void setRating(int rating) {
     final expanded = rating <= 4;
@@ -48,17 +43,11 @@ class RatingCubit extends Cubit<RatingState>
   }
 }
 
-class RatingState with Equatable {
-  const RatingState({
-    this.rating = 0,
-    this.expanded = false,
-    this.rated = false,
-  });
-
-  final int rating;
-  final bool expanded;
-  final bool rated;
-
+class const RatingState({
+  final int rating = 0,
+  final bool expanded = false,
+  final bool rated = false,
+}) with Equatable {
   RatingState copyWith({int? rating, bool? expanded, bool? rated}) =>
       RatingState(
         rating: rating ?? this.rating,
@@ -70,8 +59,6 @@ class RatingState with Equatable {
   List<Object?> get props => [rating, expanded, rated];
 }
 
-sealed class RatingCubitEvent {}
+sealed class RatingPresentationEvent();
 
-class CloseDialogEvent implements RatingCubitEvent {
-  const CloseDialogEvent();
-}
+class const CloseDialogEvent() implements RatingPresentationEvent;

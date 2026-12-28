@@ -13,32 +13,19 @@ import 'package:leancode_app_rating/src/widgets/single_answer_dialog/single_answ
 import 'package:leancode_contracts/leancode_contracts.dart';
 import 'package:leancode_hooks/leancode_hooks.dart';
 
-class SingleAnswerDialog extends HookWidget {
-  const SingleAnswerDialog({
-    super.key,
-    required this.inAppReview,
-    required this.cqrs,
-    required this.appVersion,
-    this.singleAnswerDialogHeader,
-    this.singleAnswerDialogPositiveButton,
-    this.singleAnswerDialogNegativeButton,
-    this.singleAnswerDialogCancelButton,
-    this.singleAnswerDialogMoreInfoHeader,
-    this.singleAnswerDialogMoreInfoPrimaryButton,
-    this.singleAnswerDialogMoreInfoSecondaryButton,
-  });
-
-  final Cqrs cqrs;
-  final InAppReview inAppReview;
-  final String appVersion;
-  final String? singleAnswerDialogHeader;
-  final String? singleAnswerDialogPositiveButton;
-  final String? singleAnswerDialogNegativeButton;
-  final String? singleAnswerDialogCancelButton;
-  final String? singleAnswerDialogMoreInfoHeader;
-  final String? singleAnswerDialogMoreInfoPrimaryButton;
-  final String? singleAnswerDialogMoreInfoSecondaryButton;
-
+class const SingleAnswerDialog({
+  super.key,
+  required final InAppReview inAppReview,
+  required final Cqrs cqrs,
+  required final String appVersion,
+  final String? singleAnswerDialogHeader,
+  final String? singleAnswerDialogPositiveButton,
+  final String? singleAnswerDialogNegativeButton,
+  final String? singleAnswerDialogCancelButton,
+  final String? singleAnswerDialogMoreInfoHeader,
+  final String? singleAnswerDialogMoreInfoPrimaryButton,
+  final String? singleAnswerDialogMoreInfoSecondaryButton,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final s = l10n(context);
@@ -62,7 +49,7 @@ class SingleAnswerDialog extends HookWidget {
     );
 
     return BaseDialog(
-      child: BlocBuilder<SingleAnswerCubit, AnswerState>(
+      child: BlocBuilder<SingleAnswerCubit, SingleAnswerState>(
         bloc: answerCubit,
         builder: (context, state) {
           if (state.expanded) {
@@ -122,22 +109,14 @@ class SingleAnswerDialog extends HookWidget {
   }
 }
 
-class NotSatisfiedStep extends StatelessWidget {
-  const NotSatisfiedStep({
-    super.key,
-    required this.textFieldController,
-    required this.answerCubit,
-    this.singleAnswerDialogMoreInfoHeader,
-    this.singleAnswerDialogMoreInfoPrimaryButton,
-    this.singleAnswerDialogMoreInfoSecondaryButton,
-  });
-
-  final TextEditingController textFieldController;
-  final SingleAnswerCubit answerCubit;
-  final String? singleAnswerDialogMoreInfoHeader;
-  final String? singleAnswerDialogMoreInfoPrimaryButton;
-  final String? singleAnswerDialogMoreInfoSecondaryButton;
-
+class const NotSatisfiedStep({
+  super.key,
+  required final TextEditingController textFieldController,
+  required final SingleAnswerCubit answerCubit,
+  final String? singleAnswerDialogMoreInfoHeader,
+  final String? singleAnswerDialogMoreInfoPrimaryButton,
+  final String? singleAnswerDialogMoreInfoSecondaryButton,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = l10n(context);

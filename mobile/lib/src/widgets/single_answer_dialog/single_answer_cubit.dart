@@ -6,17 +6,17 @@ import 'package:leancode_app_rating/src/utils/platform_info.dart';
 import 'package:leancode_app_rating/src/widgets/single_answer_dialog/options_enum.dart';
 import 'package:leancode_contracts/leancode_contracts.dart';
 
-class SingleAnswerCubit extends Cubit<AnswerState>
-    with BlocPresentationMixin<AnswerState, SingleAnswerCubitEvent> {
-  SingleAnswerCubit({
-    required this.inAppReview,
-    required this.cqrs,
-    required this.appVersion,
-  }) : super(const AnswerState());
-
-  final InAppReview inAppReview;
-  final Cqrs cqrs;
-  final String appVersion;
+class SingleAnswerCubit({
+  required final InAppReview inAppReview,
+  required final Cqrs cqrs,
+  required final String appVersion,
+}) extends Cubit<SingleAnswerState>
+    with
+        BlocPresentationMixin<
+          SingleAnswerState,
+          SingleAnswerPresentationEvent
+        > {
+  this : super(const SingleAnswerState());
 
   Future<void> submitWithAdditionalInfo(String text) async {
     emit(state.copyWith(inProgress: true));
@@ -63,30 +63,25 @@ class SingleAnswerCubit extends Cubit<AnswerState>
   }
 }
 
-class AnswerState with Equatable {
-  const AnswerState({
-    this.inProgress = false,
-    this.expanded = false,
-    this.rateUs = false,
-  });
-
-  final bool inProgress;
-  final bool expanded;
-  final bool rateUs;
-
-  AnswerState copyWith({bool? inProgress, bool? expanded, bool? rateUs}) =>
-      AnswerState(
-        inProgress: inProgress ?? this.inProgress,
-        expanded: expanded ?? this.expanded,
-        rateUs: rateUs ?? this.rateUs,
-      );
+class const SingleAnswerState({
+  final bool inProgress = false,
+  final bool expanded = false,
+  final bool rateUs = false,
+}) with Equatable {
+  SingleAnswerState copyWith({
+    bool? inProgress,
+    bool? expanded,
+    bool? rateUs,
+  }) => SingleAnswerState(
+    inProgress: inProgress ?? this.inProgress,
+    expanded: expanded ?? this.expanded,
+    rateUs: rateUs ?? this.rateUs,
+  );
 
   @override
   List<Object?> get props => [inProgress, expanded, rateUs];
 }
 
-sealed class SingleAnswerCubitEvent {}
+sealed class SingleAnswerPresentationEvent();
 
-class CloseDialogEvent implements SingleAnswerCubitEvent {
-  const CloseDialogEvent();
-}
+class const CloseDialogEvent() implements SingleAnswerPresentationEvent;

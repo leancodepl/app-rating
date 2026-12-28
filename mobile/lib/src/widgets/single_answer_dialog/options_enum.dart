@@ -1,1 +1,5 @@
-enum RateOptions { yes, no, later }
+enum RateOptions() {
+  yes,
+  no,
+  later,
+}

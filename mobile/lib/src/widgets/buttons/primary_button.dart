@@ -1,11 +1,11 @@
 import 'package:leancode_app_rating/src/widgets/buttons/button.dart';
 import 'package:material_ui/material_ui.dart';
 
-class PrimaryButton extends StatelessWidget {
-  const PrimaryButton({super.key, required this.label, this.onPressed});
-
-  final String label;
-  final VoidCallback? onPressed;
+class const PrimaryButton({
+  super.key,
+  required final String label,
+  final VoidCallback? onPressed,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppButton(

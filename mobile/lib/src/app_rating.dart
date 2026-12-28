@@ -5,18 +5,14 @@ import 'package:leancode_app_rating/src/widgets/star_dialog/simple_rate_star_dia
 import 'package:leancode_contracts/leancode_contracts.dart';
 import 'package:material_ui/material_ui.dart';
 
-class AppRating {
-  AppRating({
-    required this.cqrs,
-    required this.appleStoreId,
-    required this.appVersion,
-  }) : inAppReview = InAppReview.instance;
+class AppRating({
+  required final Cqrs cqrs,
+  required final String appleStoreId,
+  required final String appVersion,
+}) {
+  this : inAppReview = InAppReview.instance;
 
-  final Cqrs cqrs;
-  final String appleStoreId;
   final InAppReview inAppReview;
-  final String appVersion;
-
   void showStarDialog(
     BuildContext context, {
     String? starDialogHeader,
