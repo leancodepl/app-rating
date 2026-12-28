@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppProgressIndicator extends StatelessWidget {
   const AppProgressIndicator({super.key, this.size = 32});

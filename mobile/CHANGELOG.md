@@ -1,3 +1,7 @@
+## 0.0.10
+
+Migrated from the SDK's Material library to [`material_ui`](https://pub.dev/packages/material_ui) and upgraded `google_fonts` to `^9.0.0`. **Breaking:** requires Dart 3.13 and Flutter 3.47, and apps that still use `MaterialApp` from `package:flutter/material.dart` no longer pass their theme and localizations to the dialogs.
+
 ## 0.0.9
 
 All six builders of the star dialog's first step now receive the currently selected rating, so neither your code nor `SimpleRateStarDialog` has to keep a copy of it. **Breaking:** each of them takes an extra positional `int`, `TextFieldBuilder` takes it before the controller, and `headerBuilder`/`subtitleBuilder` are now `RatedWidgetBuilder`s.
