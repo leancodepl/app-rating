@@ -12,16 +12,13 @@ class const FeedbackTextField({
     final s = l10n(context);
 
     final focusNode = useFocusNode();
-    final showLabel = useState<bool>(false);
-    focusNode.addListener(() {
-      showLabel.value = focusNode.hasFocus;
-    });
-    useEffect(() => null, [focusNode.hasFocus]);
+    final showLabel = useListenable(focusNode).hasFocus;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AnimatedOpacity(
-          opacity: showLabel.value ? 1 : 0,
+          opacity: showLabel ? 1 : 0,
           duration: const Duration(milliseconds: 60),
           child: Text(s.textFieldHint, style: hintTextStyle),
         ),
@@ -34,7 +31,7 @@ class const FeedbackTextField({
           minLines: 5,
           decoration: InputDecoration(
             counter: const SizedBox(),
-            hintText: !showLabel.value ? s.textFieldHint : '',
+            hintText: !showLabel ? s.textFieldHint : '',
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(6),
               borderSide: const BorderSide(color: Color(0xFF7E17E5)),

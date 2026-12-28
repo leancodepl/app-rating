@@ -66,20 +66,15 @@ class SingleAnswerCubit({
 class const SingleAnswerState({
   final bool inProgress = false,
   final bool expanded = false,
-  final bool rateUs = false,
 }) with Equatable {
-  SingleAnswerState copyWith({
-    bool? inProgress,
-    bool? expanded,
-    bool? rateUs,
-  }) => SingleAnswerState(
-    inProgress: inProgress ?? this.inProgress,
-    expanded: expanded ?? this.expanded,
-    rateUs: rateUs ?? this.rateUs,
-  );
+  SingleAnswerState copyWith({bool? inProgress, bool? expanded}) =>
+      SingleAnswerState(
+        inProgress: inProgress ?? this.inProgress,
+        expanded: expanded ?? this.expanded,
+      );
 
   @override
-  List<Object?> get props => [inProgress, expanded, rateUs];
+  List<Object?> get props => [inProgress, expanded];
 }
 
 sealed class SingleAnswerPresentationEvent();
