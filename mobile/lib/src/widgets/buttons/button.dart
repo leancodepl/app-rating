@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:leancode_app_rating/src/widgets/common/text_styles.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppButton extends StatelessWidget {
   const AppButton({
