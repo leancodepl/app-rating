@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - 'mobile/**'
+      - '.github/workflows/leancode_app_rating-test.yml'
 
 jobs:
   test:
@@ -20,7 +21,7 @@ jobs:
       matrix:
         include:
           - version: 3.47.x
-          - channel: stable
+          - version: 3.50.x
 
     defaults:
       run:
