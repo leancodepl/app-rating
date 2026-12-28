@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:leancode_app_rating/leancode_app_rating.dart';
 import 'package:leancode_app_rating/src/data/contracts/contracts.dart';
+import 'package:leancode_app_rating/src/widgets/common/feedback_text_field.dart';
 import 'package:leancode_contracts/leancode_contracts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
@@ -108,6 +109,33 @@ void main() {
       expect(find.text('Rate us'), findsNothing);
       verifyNever(() => cqrs.run(any()));
     });
+  });
+
+  testWidgets('shows the comment label only while the field is focused', (
+    tester,
+  ) async {
+    await pumpAndOpen(tester, appRating.showSingleAnswerDialog);
+    await tester.tap(find.text('No'));
+    await tester.pumpAndSettle();
+
+    double labelOpacity() => tester
+        .widget<AnimatedOpacity>(
+          find
+              .descendant(
+                of: find.byType(FeedbackTextField),
+                matching: find.byType(AnimatedOpacity),
+              )
+              .first,
+        )
+        .opacity;
+
+    expect(labelOpacity(), 0);
+    await tester.tap(find.byType(TextField));
+    await tester.pumpAndSettle();
+    expect(labelOpacity(), 1);
+    FocusManager.instance.primaryFocus!.unfocus();
+    await tester.pumpAndSettle();
+    expect(labelOpacity(), 0);
   });
 
   group('showSingleAnswerDialog', () {

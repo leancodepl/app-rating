@@ -51,7 +51,7 @@ void showSingleAnswerDialog(
 
 A dialog box is displayed, presenting the user with a `Yes` or `No` option to answer whether they like the application. The user's response is mapped as follows:
 - Selecting `Yes` sends a value of 5 to the backend.
-- Selecting `No` sends a value of 0 to the backend.
+- Selecting `No` sends a value of 1 to the backend.
 
 Upon selecting Yes, the `requestReview` function from the [in_app_review](https://pub.dev/packages/in_app_review) package is invoked in the background. This function attempts to display the app review dialog from the app store.
 

@@ -1,20 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
-class const AppProgressIndicator({super.key, final double size = 32})
-    extends StatelessWidget {
+class const AppProgressIndicator({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: const CircularProgressIndicator(),
+    return const SizedBox.square(
+      dimension: 32,
+      child: CircularProgressIndicator(),
     );
   }
 }
 
 class const AppLoadingOverlay({
   super.key,
-  final double? size,
   required final bool isLoading,
   final Widget? child,
 }) extends StatelessWidget {
