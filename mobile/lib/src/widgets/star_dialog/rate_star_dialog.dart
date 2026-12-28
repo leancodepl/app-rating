@@ -32,42 +32,24 @@ typedef RatedButtonBuilder = Widget? Function(
   required VoidCallback onPressed,
 });
 
-class RateStarDialog extends HookWidget {
-  const RateStarDialog({
-    super.key,
-    required this.cqrs,
-    required this.inAppReview,
-    required this.appleStoreId,
-    required this.appVersion,
-    required this.headerBuilder,
-    required this.subtitleBuilder,
-    required this.primaryButtonBuilder,
-    required this.secondaryButtonBuilder,
-    required this.ratedHeaderBuilder,
-    required this.ratedSubtitleBuilder,
-    required this.ratedPrimaryButtonBuilder,
-    required this.ratedSecondaryButtonBuilder,
-    required this.additionalCommentBuilder,
-    required this.ratingBuilder,
-    required this.padding,
-  });
-
-  final Cqrs cqrs;
-  final InAppReview inAppReview;
-  final String appleStoreId;
-  final String appVersion;
-  final RatedWidgetBuilder headerBuilder;
-  final RatedWidgetBuilder subtitleBuilder;
-  final ButtonBuilder primaryButtonBuilder;
-  final ButtonBuilder secondaryButtonBuilder;
-  final RatedWidgetBuilder ratedHeaderBuilder;
-  final RatedWidgetBuilder ratedSubtitleBuilder;
-  final RatedButtonBuilder ratedPrimaryButtonBuilder;
-  final RatedButtonBuilder ratedSecondaryButtonBuilder;
-  final TextFieldBuilder additionalCommentBuilder;
-  final RatingBuilder ratingBuilder;
-  final EdgeInsets padding;
-
+class const RateStarDialog({
+  super.key,
+  required final Cqrs cqrs,
+  required final InAppReview inAppReview,
+  required final String appleStoreId,
+  required final String appVersion,
+  required final RatedWidgetBuilder headerBuilder,
+  required final RatedWidgetBuilder subtitleBuilder,
+  required final ButtonBuilder primaryButtonBuilder,
+  required final ButtonBuilder secondaryButtonBuilder,
+  required final RatedWidgetBuilder ratedHeaderBuilder,
+  required final RatedWidgetBuilder ratedSubtitleBuilder,
+  required final RatedButtonBuilder ratedPrimaryButtonBuilder,
+  required final RatedButtonBuilder ratedSecondaryButtonBuilder,
+  required final TextFieldBuilder additionalCommentBuilder,
+  required final RatingBuilder ratingBuilder,
+  required final EdgeInsets padding,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final rateCubit = useBloc<RatingCubit>(
@@ -127,31 +109,18 @@ class RateStarDialog extends HookWidget {
   }
 }
 
-class _NotRatedYet extends StatelessWidget {
-  const _NotRatedYet({
-    required this.rating,
-    required this.headerBuilder,
-    required this.subtitleBuilder,
-    required this.ratingBuilder,
-    required this.rateCubit,
-    required this.additionalCommentBuilder,
-    required this.textController,
-    required this.primaryButtonBuilder,
-    required this.secondaryButtonBuilder,
-    required this.expanded,
-  });
-
-  final int rating;
-  final RatedWidgetBuilder headerBuilder;
-  final RatedWidgetBuilder subtitleBuilder;
-  final RatingBuilder ratingBuilder;
-  final RatingCubit rateCubit;
-  final TextFieldBuilder additionalCommentBuilder;
-  final TextEditingController textController;
-  final ButtonBuilder primaryButtonBuilder;
-  final ButtonBuilder secondaryButtonBuilder;
-  final bool expanded;
-
+class const _NotRatedYet({
+  required final int rating,
+  required final RatedWidgetBuilder headerBuilder,
+  required final RatedWidgetBuilder subtitleBuilder,
+  required final RatingBuilder ratingBuilder,
+  required final RatingCubit rateCubit,
+  required final TextFieldBuilder additionalCommentBuilder,
+  required final TextEditingController textController,
+  required final ButtonBuilder primaryButtonBuilder,
+  required final ButtonBuilder secondaryButtonBuilder,
+  required final bool expanded,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -186,23 +155,14 @@ class _NotRatedYet extends StatelessWidget {
   }
 }
 
-class _Rated extends StatelessWidget {
-  const _Rated({
-    required this.rating,
-    required this.rateCubit,
-    required this.headerBuilder,
-    required this.subtitleBuilder,
-    required this.primaryButtonBuilder,
-    required this.secondaryButtonBuilder,
-  });
-
-  final int rating;
-  final RatingCubit rateCubit;
-  final RatedWidgetBuilder headerBuilder;
-  final RatedWidgetBuilder subtitleBuilder;
-  final RatedButtonBuilder primaryButtonBuilder;
-  final RatedButtonBuilder secondaryButtonBuilder;
-
+class const _Rated({
+  required final int rating,
+  required final RatingCubit rateCubit,
+  required final RatedWidgetBuilder headerBuilder,
+  required final RatedWidgetBuilder subtitleBuilder,
+  required final RatedButtonBuilder primaryButtonBuilder,
+  required final RatedButtonBuilder secondaryButtonBuilder,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final primaryButton = primaryButtonBuilder(

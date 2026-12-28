@@ -1,12 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:leancode_app_rating/src/widgets/buttons/button.dart';
 
-class SecondaryButton extends StatelessWidget {
-  const SecondaryButton({super.key, required this.label, this.onPressed});
-
-  final String label;
-  final VoidCallback? onPressed;
-
+class const SecondaryButton({
+  super.key,
+  required final String label,
+  final VoidCallback? onPressed,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppButton(

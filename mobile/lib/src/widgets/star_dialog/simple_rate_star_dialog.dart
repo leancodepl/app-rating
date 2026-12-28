@@ -9,36 +9,21 @@ import 'package:leancode_app_rating/src/widgets/common/feedback_text_field.dart'
 import 'package:leancode_app_rating/src/widgets/common/text_styles.dart';
 import 'package:leancode_app_rating/src/widgets/star_dialog/rate_star_dialog.dart';
 
-class SimpleRateStarDialog extends StatelessWidget {
-  const SimpleRateStarDialog({
-    super.key,
-    required this.cqrs,
-    required this.appleStoreId,
-    required this.inAppReview,
-    required this.appVersion,
-    this.starDialogHeader,
-    this.starDialogSubtitle,
-    this.starDialogPrimaryButton,
-    this.starDialogSecondaryButton,
-    this.starDialogRateUsHeader,
-    this.starDialogRateUsSubtitle,
-    this.starDialogOpenStoreButton,
-    this.starDialogOpenStoreCloseButton,
-  });
-
-  final Cqrs cqrs;
-  final String appleStoreId;
-  final InAppReview inAppReview;
-  final String appVersion;
-  final String? starDialogHeader;
-  final String? starDialogSubtitle;
-  final String? starDialogPrimaryButton;
-  final String? starDialogSecondaryButton;
-  final String? starDialogRateUsHeader;
-  final String? starDialogRateUsSubtitle;
-  final String? starDialogOpenStoreButton;
-  final String? starDialogOpenStoreCloseButton;
-
+class const SimpleRateStarDialog({
+  super.key,
+  required final Cqrs cqrs,
+  required final String appleStoreId,
+  required final InAppReview inAppReview,
+  required final String appVersion,
+  final String? starDialogHeader,
+  final String? starDialogSubtitle,
+  final String? starDialogPrimaryButton,
+  final String? starDialogSecondaryButton,
+  final String? starDialogRateUsHeader,
+  final String? starDialogRateUsSubtitle,
+  final String? starDialogOpenStoreButton,
+  final String? starDialogOpenStoreCloseButton,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppRatingLocalizations.of(context);
@@ -91,20 +76,18 @@ class SimpleRateStarDialog extends StatelessWidget {
                 s.starDialogOpenStoreCloseButton,
             onPressed: Navigator.of(context).pop,
           ),
-      additionalCommentBuilder: (_, _, controller) =>
+      additionalCommentBuilder: (context, _, controller) =>
           FeedbackTextField(textController: controller),
-      ratingBuilder: (_, rating, {required onChanged}) =>
+      ratingBuilder: (context, rating, {required onChanged}) =>
           _RatingStars(value: rating, onChanged: onChanged),
     );
   }
 }
 
-class _RatingStars extends StatelessWidget {
-  const _RatingStars({required this.value, required this.onChanged});
-
-  final ValueChanged<int> onChanged;
-  final int value;
-
+class const _RatingStars({
+  required final int value,
+  required final ValueChanged<int> onChanged,
+}) extends StatelessWidget {
   static const _starsCount = 5;
 
   @override

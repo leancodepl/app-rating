@@ -44,8 +44,14 @@ jobs:
         run: flutter pub get
 
       - name: Run analyzer
+        run: flutter analyze
+
+      - name: Run leancode_lint rules
+        # `flutter analyze` finishes before the leancode_lint plugin reports,
+        # see https://github.com/dart-lang/sdk/issues/63787.
         run: |
-          flutter analyze
+          dart analyze --fatal-infos lib
+          dart analyze --fatal-infos test
 
       - name: Run tests
         run: flutter test

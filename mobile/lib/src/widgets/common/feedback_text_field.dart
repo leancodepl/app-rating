@@ -3,11 +3,10 @@ import 'package:leancode_app_rating/src/widgets/common/text_styles.dart';
 import 'package:leancode_hooks/leancode_hooks.dart';
 import 'package:material_ui/material_ui.dart';
 
-class FeedbackTextField extends HookWidget {
-  const FeedbackTextField({super.key, required this.textController});
-
-  final TextEditingController textController;
-
+class const FeedbackTextField({
+  super.key,
+  required final TextEditingController textController,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final s = l10n(context);

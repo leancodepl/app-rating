@@ -1,12 +1,11 @@
 include: package:leancode_lint/analysis_options.yaml
 
+plugins:
+  leancode_lint: ^28.0.0
+
 analyzer:
   exclude:
     - "**/*.g.dart"
     - build/**
-  plugins:
-    - custom_lint
   errors:
     todo: ignore
-    # custom_lint is a legacy plugin until leancode_lint is upgraded to >=20.0.0.
-    analysis_options_deprecated_plugins: ignore
